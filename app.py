@@ -9,10 +9,13 @@ mydb = mysql.connector.connect(
 
 mycursor = mydb.cursor()
 
-mycursor.execute("SELECT * FROM products")
+def get_all_products():
+    mycursor.execute("SELECT * FROM products")
 
-result = mycursor.fetchall()
+    result = mycursor.fetchall()
 
-for i in result:
-    print(i)
+    for i in result:
+        print(i)
 
+
+get_all_products()
