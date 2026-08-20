@@ -36,9 +36,21 @@ def create_product(name, category, price, stock, brand):
     result = mycursor.lastrowid
     return result
 
-new_product_id = create_product("Iphone 16", "Mobile", 15000, 24, "Iphone")
-get_row = get_product_by_id(new_product_id)
-print(get_row)
+# new_product_id = create_product("Iphone 16", "Mobile", 15000, 24, "Iphone")
+# get_row = get_product_by_id(new_product_id)
+# print(get_row)
+
+def update_product(name, category, price, stock, brand, id):
+    update_query = "UPDATE products SET name = %s, category = %s, price = %s, stock = %s, brand = %s WHERE id = %s"
+    arg = name, category, price, stock, brand, id
+
+    mycursor.execute(update_query, arg)
+    mydb.commit()
+    result = mycursor.rowcount
+    return result
+
+rows = update_product("Samsung j7", "Mobile", 4500, 20, "Samsung", 50)
+print(rows)
 
 # get_all_products()
 # product = get_product_by_id(3)
