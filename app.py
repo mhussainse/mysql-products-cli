@@ -49,8 +49,22 @@ def update_product(name, category, price, stock, brand, id):
     result = mycursor.rowcount
     return result
 
-rows = update_product("Samsung j7", "Mobile", 4500, 20, "Samsung", 50)
-print(rows)
+def delete_product(product_id):
+    del_query = "DELETE FROM products WHERE id = %s"
+    mycursor.execute(del_query, (product_id,))
+    mydb.commit()
+
+    result = mycursor.rowcount
+    return result
+
+delete = delete_product(1)
+print(delete)
+
+
+
+
+# rows = update_product("Samsung j7", "Mobile", 4500, 20, "Samsung", 50)
+# print(rows)
 
 # get_all_products()
 # product = get_product_by_id(3)
