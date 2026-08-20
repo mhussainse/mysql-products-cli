@@ -17,5 +17,17 @@ def get_all_products():
     for i in result:
         print(i)
 
+def get_product_by_id(product_id):
+    mycursor.execute("SELECT * FROM products WHERE id = %s", (product_id,))
+    result = mycursor.fetchone()
+    not_found = "Product not found"
+    if result:
+        return result
+    else:
+        return not_found
 
-get_all_products()
+    
+
+# get_all_products()
+product = get_product_by_id(5)
+print(product)
