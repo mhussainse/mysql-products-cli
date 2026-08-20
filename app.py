@@ -26,8 +26,20 @@ def get_product_by_id(product_id):
     else:
         return not_found
 
-    
+def create_product(name, category, price, stock, brand):
+    add_product = "INSERT INTO products (name, category, price, stock, brand) VALUES (%s, %s, %s, %s, %s)"
+    arg = name, category, price, stock, brand
+
+    mycursor.execute(add_product, arg)
+    mydb.commit()
+
+    result = mycursor.lastrowid
+    return result
+
+new_product_id = create_product("Iphone 16", "Mobile", 15000, 24, "Iphone")
+get_row = get_product_by_id(new_product_id)
+print(get_row)
 
 # get_all_products()
-product = get_product_by_id(5)
-print(product)
+# product = get_product_by_id(3)
+# print(product)
