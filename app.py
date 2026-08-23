@@ -69,3 +69,32 @@ print(delete)
 # get_all_products()
 # product = get_product_by_id(3)
 # print(product)
+
+
+menu = '''a. List products
+b. Find a product by ID
+c. Add a product
+d. Update a product
+e. Delete a product
+f. Exit'''
+
+x = True
+while x == True:
+    print(menu)
+    user_input = input("Choose an option: ")
+    user_choice = user_input.lower()
+    if user_choice == 'a':
+        print("You selected: List products")
+    elif user_choice == 'b':
+        print("You selected: Find a product by ID")
+    elif user_choice == 'c':
+        print("You selected: Add a product")
+    elif user_choice == 'd':
+        print("You selected: Update a product")
+    elif user_choice == 'e':
+        print("You selected: Delete a product")
+    elif user_choice == 'f':
+        print("Exiting...")
+        x = False
+    else:
+        print("Please select from the given options.")
