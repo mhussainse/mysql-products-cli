@@ -84,9 +84,11 @@ while x == True:
     user_input = input("Choose an option: ")
     user_choice = user_input.lower()
     if user_choice == 'a':
-        print("You selected: List products")
+        get_all_products()
     elif user_choice == 'b':
-        print("You selected: Find a product by ID")
+        product_id = int(input("Enter an id: "))
+        result = get_product_by_id(product_id)
+        print(result)
     elif user_choice == 'c':
         print("You selected: Add a product")
     elif user_choice == 'd':
