@@ -98,7 +98,19 @@ while x == True:
         c_product_id = create_product(name, category, price, stock, brand)
         print(c_product_id)
     elif user_choice == 'd':
-        print("You selected: Update a product")
+        p_id = int(input("Enter product id: "))
+        product = get_product_by_id(p_id)
+        print(product)
+        if product != "Product not found":
+            name = input("Enter updated name: ")
+            category = input("Enter updated category: ")
+            price = int(input("Enter updated price: "))
+            stock = int(input("Enter updated stock: "))
+            brand = input("Enter updated brand: ")
+            update_product(name, category, price, stock, brand, p_id)
+            print("Product Updated successfully.")
+        else:
+            print("Product not found.")
     elif user_choice == 'e':
         print("You selected: Delete a product")
     elif user_choice == 'f':
