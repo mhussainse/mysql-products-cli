@@ -90,7 +90,13 @@ while x == True:
         result = get_product_by_id(product_id)
         print(result)
     elif user_choice == 'c':
-        print("You selected: Add a product")
+        name = input("Enter product name: ")
+        category = input("Enter product category: ")
+        price = int(input("Enter product price: "))
+        stock = int(input("Enter stock: "))
+        brand = input("Enter product brand: ")
+        c_product_id = create_product(name, category, price, stock, brand)
+        print(c_product_id)
     elif user_choice == 'd':
         print("You selected: Update a product")
     elif user_choice == 'e':
