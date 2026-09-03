@@ -1,0 +1,52 @@
+from db import mydb, mycursor
+
+def get_all_products():
+    mycursor.execute("SELECT * FROM products")
+
+    result = mycursor.fetchall()
+
+    for i in result:
+        print(i)
+
+def get_product_by_id(product_id):
+    mycursor.execute("SELECT * FROM products WHERE id = %s", (product_id,))
+    result = mycursor.fetchone()
+    not_found = "Product not found"
+    if result:
+        return result
+    else:
+        return not_found
+
+def create_product(name, category, price, stock, brand):
+    add_product = "INSERT INTO products (name, category, price, stock, brand) VALUES (%s, %s, %s, %s, %s)"
+    arg = name, category, price, stock, brand
+
+    mycursor.execute(add_product, arg)
+    mydb.commit()
+
+    result = mycursor.lastrowid
+    return result
+
+# new_product_id = create_product("Iphone 16", "Mobile", 15000, 24, "Iphone")
+# get_row = get_product_by_id(new_product_id)
+# print(get_row)
+
+def update_product(name, category, price, stock, brand, id):
+    update_query = "UPDATE products SET name = %s, category = %s, price = %s, stock = %s, brand = %s WHERE id = %s"
+    arg = name, category, price, stock, brand, id
+
+    mycursor.execute(update_query, arg)
+    mydb.commit()
+    result = mycursor.rowcount
+    return result
+
+def delete_product(product_id):
+    del_query = "DELETE FROM products WHERE id = %s"
+    mycursor.execute(del_query, (product_id,))
+    mydb.commit()
+
+    result = mycursor.rowcount
+    return result
+
+# delete = delete_product(1)
+# print(delete)
