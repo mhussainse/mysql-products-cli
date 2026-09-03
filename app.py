@@ -57,8 +57,8 @@ def delete_product(product_id):
     result = mycursor.rowcount
     return result
 
-delete = delete_product(1)
-print(delete)
+# delete = delete_product(1)
+# print(delete)
 
 
 
@@ -112,7 +112,18 @@ while x == True:
         else:
             print("Product not found.")
     elif user_choice == 'e':
-        print("You selected: Delete a product")
+        p_id = int(input("Enter product id: "))
+        product = get_product_by_id(p_id)
+        if product != "Product not found":
+            print(product)
+            del_confirm = input("Do you really want to delete this product? (yes/no): ")
+            if del_confirm == "yes":
+                del_product = delete_product(p_id)
+                print(del_product)
+            elif del_confirm == "no":
+                print("Product will not be deleted")
+        else:
+            print("Product not found.")
     elif user_choice == 'f':
         print("Exiting...")
         x = False
