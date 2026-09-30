@@ -4,18 +4,12 @@ def get_all_products():
     mycursor.execute("SELECT * FROM products")
 
     result = mycursor.fetchall()
-
-    for i in result:
-        print(i)
+    return result
 
 def get_product_by_id(product_id):
     mycursor.execute("SELECT * FROM products WHERE id = %s", (product_id,))
     result = mycursor.fetchone()
-    not_found = "Product not found"
-    if result:
-        return result
-    else:
-        return not_found
+    return result
 
 def create_product(name, category, price, stock, brand):
     add_product = "INSERT INTO products (name, category, price, stock, brand) VALUES (%s, %s, %s, %s, %s)"

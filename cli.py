@@ -13,11 +13,12 @@ while x == True:
     user_input = input("Choose an option: ")
     user_choice = user_input.lower()
     if user_choice == 'a':
-        get_all_products()
+        get_prod = get_all_products()
+        print(get_prod)
     elif user_choice == 'b':
         product_id = int(input("Enter an id: "))
-        result = get_product_by_id(product_id)
-        print(result)
+        get_prod_by_id = get_product_by_id(product_id)
+        print(get_prod_by_id)
     elif user_choice == 'c':
         name = input("Enter product name: ")
         category = input("Enter product category: ")
@@ -28,23 +29,23 @@ while x == True:
         print(c_product_id)
     elif user_choice == 'd':
         p_id = int(input("Enter product id: "))
-        product = get_product_by_id(p_id)
-        print(product)
-        if product != "Product not found":
+        get_prod_by_id = get_product_by_id(p_id)
+        print(get_prod_by_id)
+        if get_prod_by_id != "Product not found":
             name = input("Enter updated name: ")
             category = input("Enter updated category: ")
             price = int(input("Enter updated price: "))
             stock = int(input("Enter updated stock: "))
             brand = input("Enter updated brand: ")
-            update_product(name, category, price, stock, brand, p_id)
+            update_prod = update_product(name, category, price, stock, brand, p_id)
             print("Product Updated successfully.")
         else:
             print("Product not found.")
     elif user_choice == 'e':
         p_id = int(input("Enter product id: "))
-        product = get_product_by_id(p_id)
-        if product != "Product not found":
-            print(product)
+        get_prod_by_id = get_product_by_id(p_id)
+        if get_prod_by_id != "Product not found":
+            print(get_prod_by_id)
             del_confirm = input("Do you really want to delete this product? (yes/no): ")
             if del_confirm == "yes":
                 del_product = delete_product(p_id)
